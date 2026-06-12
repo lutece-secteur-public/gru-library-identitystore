@@ -3,25 +3,22 @@
     <parent>
         <artifactId>lutece-global-pom</artifactId>
         <groupId>fr.paris.lutece.tools</groupId>
-        <version>7.0.2</version>
+        <version>8.0.0-SNAPSHOT</version>
     </parent>
 
     <modelVersion>4.0.0</modelVersion>
     <groupId>fr.paris.lutece.plugins</groupId>
     <artifactId>library-identitystore</artifactId>
     <packaging>jar</packaging>
-    <version>3.2.2-SNAPSHOT</version>
+    <version>4.0.0-SNAPSHOT</version>
     <name>Lutece identitystore library</name>
- 
+
     <properties>
         <jerseyVersion>2.41</jerseyVersion>
-        <springVersion>5.3.18</springVersion> <!-- for tests -->
 
         <componentName>GRU Library Identity Store</componentName>
-        <jiraProjectName>LIBIDSTORE</jiraProjectName>
-        <jiraComponentId>13451</jiraComponentId>
     </properties>
-        
+
     <repositories>
         <repository>
             <id>lutece</id>
@@ -33,52 +30,34 @@
 
     <dependencies>
         <dependency>
-            <groupId>fr.paris.lutece.plugins</groupId>
-            <artifactId>library-identitybusiness</artifactId>
-            <version>[3.2.1-SNAPSHOT,3.9.9)</version>
-            <type>jar</type>
+            <groupId>fr.paris.lutece</groupId>
+            <artifactId>lutece-core</artifactId>
+            <version>[8.0.0,)</version>
+            <type>lutece-core</type>
         </dependency>
         <dependency>
             <groupId>fr.paris.lutece.plugins</groupId>
-            <artifactId>library-identitybusiness-v1-v2</artifactId>
-            <version>[1.0.0-SNAPSHOT,1.9.9)</version>
+            <artifactId>library-identitybusiness</artifactId>
+            <version>[4.0.0-SNAPSHOT,)</version>
             <type>jar</type>
         </dependency>
         <dependency>
             <groupId>fr.paris.lutece.plugins</groupId>
             <artifactId>library-httpaccess</artifactId>
-            <version>[3.0.1-SNAPSHOT,3.9.9)</version>
+            <version>[4.0.0-SNAPSHOT,)</version>
             <type>jar</type>
         </dependency>
-        
-        <!-- d&#233;pendance pour les tests -->
+
+        <!-- tests -->
         <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-test</artifactId>
-            <version>${springVersion}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-orm</artifactId>
-            <version>${springVersion}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-core</artifactId>
-            <version>${springVersion}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <version>4.12</version>
+            <groupId>fr.paris.lutece.plugins</groupId>
+            <artifactId>library-lutece-unit-testing</artifactId>
+            <type>jar</type>
             <scope>test</scope>
         </dependency>
     </dependencies>
 
-        
+
     <scm>
         <connection>scm:git:https://github.com/lutece-secteur-public/gru-library-identitystore.git</connection>
         <developerConnection>scm:git:https://github.com/lutece-secteur-public/gru-library-identitystore.git</developerConnection>

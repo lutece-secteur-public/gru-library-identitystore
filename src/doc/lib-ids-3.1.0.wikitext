@@ -82,7 +82,8 @@ Une référence à ce bean peut être récupérée simplement ainsi :
 {{{ code |
     import fr.paris.lutece.plugins.identitystore.v3.web.service.IdentityService;
     ...
-    private IdentityService _identityService = SpringContextService.getBean( "identityService.rest" );
+    @Inject
+    private IdentityService _identityService;
 }}}
 == 2.2 - Configuration en Java ==
 Cette section présente un exemple de configuration du service en Java (exemple en utilisant Lutèce).

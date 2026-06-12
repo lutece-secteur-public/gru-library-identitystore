@@ -130,7 +130,8 @@
                         <pre>
 import fr.paris.lutece.plugins.identitystore.v3.web.service.IdentityService;
 ...
-private IdentityService _identityService = SpringContextService.getBean( "identity.identityService" );
+@Inject
+    private IdentityService _identityService;
                         </pre>
                     </div>
                 </p>

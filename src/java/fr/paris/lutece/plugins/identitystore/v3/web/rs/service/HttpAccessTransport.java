@@ -42,7 +42,8 @@ import fr.paris.lutece.plugins.identitystore.v3.web.rs.util.Constants;
 import fr.paris.lutece.plugins.identitystore.v3.web.service.CustomResponseStatusValidator;
 import fr.paris.lutece.plugins.identitystore.v3.business.IHttpTransportProvider;
 import fr.paris.lutece.plugins.identitystore.web.exception.IdentityStoreException;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.util.httpaccess.HttpAccess;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.hc.core5.net.URIBuilder;
@@ -57,6 +58,8 @@ import java.util.Map;
  */
 public class HttpAccessTransport implements IHttpTransportProvider
 {
+    private static final org.apache.logging.log4j.Logger _logger = org.apache.logging.log4j.LogManager.getLogger( "lutece.identitystore" );
+
     protected HttpAccess _httpClient;
     protected String _strEndPoint;
 
@@ -296,7 +299,7 @@ public class HttpAccessTransport implements IHttpTransportProvider
     protected void handleException( final Exception e ) throws IdentityStoreException
     {
         String strError = "LibraryIdentityStore - Error HttpAccessTransport :";
-        AppLogService.error( strError + e.getMessage( ), e );
+        _logger.error( "{}{}", strError, e.getMessage( ), e );
 
         throw new IdentityStoreException( strError, e );
     }

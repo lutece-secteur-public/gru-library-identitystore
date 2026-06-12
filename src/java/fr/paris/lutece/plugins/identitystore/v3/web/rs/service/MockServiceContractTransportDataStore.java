@@ -43,8 +43,8 @@ import fr.paris.lutece.plugins.identitystore.v3.web.service.IServiceContractTran
 import fr.paris.lutece.plugins.identitystore.web.exception.IdentityStoreException;
 import fr.paris.lutece.portal.service.datastore.DatastoreService;
 
-import fr.paris.lutece.portal.service.util.AppLogService;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -53,6 +53,8 @@ import java.util.Date;
 
 public class MockServiceContractTransportDataStore implements IServiceContractTransportProvider
 {
+    private static final org.apache.logging.log4j.Logger _logger = org.apache.logging.log4j.LogManager.getLogger( "lutece.identitystore" );
+
     private static final String KEY_DATASTORE_MOCK_SERVICE_CONTRACT_PREFIX = "identitystore.mock.servicecontract.";
 
     /** mapper */
@@ -70,7 +72,7 @@ public class MockServiceContractTransportDataStore implements IServiceContractTr
      */
     public MockServiceContractTransportDataStore( )
     {
-        AppLogService.info( "MockServiceContractTransportDataStore is used" );
+        _logger.info( "MockServiceContractTransportDataStore is used" );
     }
 
     /**
@@ -81,7 +83,7 @@ public class MockServiceContractTransportDataStore implements IServiceContractTr
      */
     public MockServiceContractTransportDataStore( final IHttpTransportProvider httpTransport )
     {
-        AppLogService.info( "MockServiceContractTransportDataStore is used" );
+        _logger.info( "MockServiceContractTransportDataStore is used" );
     }
 
     /**
@@ -99,7 +101,7 @@ public class MockServiceContractTransportDataStore implements IServiceContractTr
     public ServiceContractsSearchResponse getServiceContractList( String strTargetClientCode, String strClientCode, RequestAuthor author )
             throws IdentityStoreException
     {
-        AppLogService.debug( "[MOCK] Get service contract list of " + strTargetClientCode );
+        _logger.debug( "[MOCK] Get service contract list of {}", strTargetClientCode );
 
         return getMockServiceContractListFromDatastore( strTargetClientCode );
     }
@@ -107,7 +109,7 @@ public class MockServiceContractTransportDataStore implements IServiceContractTr
     @Override
     public ServiceContractsSearchResponse getAllServiceContractList( String strClientCode, RequestAuthor author ) throws IdentityStoreException
     {
-        AppLogService.debug( "[MOCK] Get all service contracts list" );
+        _logger.debug( "[MOCK] Get all service contracts list" );
 
         return getMockServiceContractListFromDatastore( "all" );
     }
@@ -115,7 +117,7 @@ public class MockServiceContractTransportDataStore implements IServiceContractTr
     @Override
     public ServiceContractsSearchResponse searchServiceContractList(final boolean bLoadDetails, final Date minEndDate, final String strClientCode,
                                                                     final RequestAuthor author) throws IdentityStoreException {
-        AppLogService.debug( "[MOCK] search service contracts list" );
+        _logger.debug( "[MOCK] search service contracts list" );
 
         return getMockServiceContractListFromDatastore( "all" );
     }
@@ -124,7 +126,7 @@ public class MockServiceContractTransportDataStore implements IServiceContractTr
     public ServiceContractSearchResponse getActiveServiceContract( String strTargetClientCode, String strClientCode, RequestAuthor author )
             throws IdentityStoreException
     {
-        AppLogService.debug( "[MOCK] Get active service contract of " + strTargetClientCode );
+        _logger.debug( "[MOCK] Get active service contract of {}", strTargetClientCode );
 
         return getMockServiceContractFromDatastore( strTargetClientCode );
     }
@@ -133,7 +135,7 @@ public class MockServiceContractTransportDataStore implements IServiceContractTr
     public ServiceContractSearchResponse getServiceContract( Integer nServiceContractId, String strClientCode, RequestAuthor author )
             throws IdentityStoreException
     {
-        AppLogService.debug( "[MOCK] Get service contract [id=" + nServiceContractId + "]" );
+        _logger.debug( "[MOCK] Get service contract [id={}]", nServiceContractId );
 
         return getMockServiceContractFromDatastore( strClientCode );
     }
@@ -142,7 +144,7 @@ public class MockServiceContractTransportDataStore implements IServiceContractTr
     public ServiceContractChangeResponse createServiceContract( ServiceContractDto serviceContract, String strClientCode, RequestAuthor author )
             throws IdentityStoreException
     {
-        AppLogService.debug( "[MOCK] Create new service contract of " + serviceContract.getClientCode( ) );
+        _logger.debug( "[MOCK] Create new service contract of {}", serviceContract.getClientCode( ) );
 
         return null;
     }
@@ -151,7 +153,7 @@ public class MockServiceContractTransportDataStore implements IServiceContractTr
     public ServiceContractChangeResponse updateServiceContract( ServiceContractDto serviceContract, Integer nServiceContractId, String strClientCode,
             RequestAuthor author ) throws IdentityStoreException
     {
-        AppLogService.debug( "[MOCK] Update service contract [id=" + nServiceContractId + "] of " + serviceContract.getClientCode( ) );
+        _logger.debug( "[MOCK] Update service contract [id={}] of {}", nServiceContractId, serviceContract.getClientCode( ) );
 
         return null;
     }
@@ -160,7 +162,7 @@ public class MockServiceContractTransportDataStore implements IServiceContractTr
     public ServiceContractChangeResponse closeServiceContract( ServiceContractDto serviceContract, Integer nServiceContractId, String strClientCode,
             RequestAuthor author ) throws IdentityStoreException
     {
-        AppLogService.debug( "[MOCK] Close service contract [id=" + nServiceContractId + "] of " + serviceContract.getClientCode( ) );
+        _logger.debug( "[MOCK] Close service contract [id={}] of {}", nServiceContractId, serviceContract.getClientCode( ) );
 
         return null;
     }
@@ -182,7 +184,7 @@ public class MockServiceContractTransportDataStore implements IServiceContractTr
         }
         catch( Exception e )
         {
-            AppLogService.error( "MockServiceContractFromDatastore : Error while mapping DS data to ServiceContractsSearchResponse", e );
+            _logger.error( "MockServiceContractFromDatastore : Error while mapping DS data to ServiceContractsSearchResponse", e );
 
             return null;
         }
@@ -205,7 +207,7 @@ public class MockServiceContractTransportDataStore implements IServiceContractTr
         }
         catch( Exception e )
         {
-            AppLogService.error( "MockServiceContractFromDatastore : Error while mapping DS data to ServiceContractsSearchResponse", e );
+            _logger.error( "MockServiceContractFromDatastore : Error while mapping DS data to ServiceContractsSearchResponse", e );
 
             return null;
         }

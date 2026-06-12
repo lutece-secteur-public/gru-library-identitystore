@@ -82,7 +82,8 @@ Une référence à ce bean peut être récupérée simplement ainsi :
 {{{ code |
 import fr.paris.lutece.plugins.identityquality.v3.web.service.IdentityQualityService;
 ...
-private final IdentityQualityService _serviceQuality = SpringContextService.getBean( "identityQualityService.rest" );
+@Inject
+    private IdentityQualityService _serviceQuality;
 }}}
 == 2.2 - Configuration en Java ==
 Cette section présente un exemple de configuration du service en Java (exemple en utilisant Lutèce).
